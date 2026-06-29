@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Health Score | IDBI Innovate 2026 | Horizon Innovators</title>
+<style>
+  :root{
+    --teal:#0C5C5C; --teal-dark:#06302F; --teal-mid:#0E4A48;
+    --orange:#E8722C; --orange-light:#F4A35C;
+    --cream:#FFFFFF; --slate:#33424A; --muted:#5C6B72; --light-teal:#EAF4F2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI',Calibri,Arial,sans-serif; background:#F4F8F7; color:var(--slate);
+  }
+  header{
+    background:linear-gradient(135deg,var(--teal-dark),var(--teal)); color:#fff;
+    padding:22px 5%; display:flex; justify-content:space-between; align-items:center;
+  }
+  header .brand{display:flex; align-items:center; gap:12px;}
+  header .brand .logo{
+    width:42px;height:42px;border-radius:50%;background:var(--orange);
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;
+  }
+  header h1{font-size:20px;margin:0;}
+  header p{margin:0;font-size:12px;color:#BFE0DC;}
+  header .tag{font-size:11px;color:var(--orange-light);font-weight:bold;letter-spacing:1px;}
+
+  .container{max-width:1180px;margin:0 auto;padding:32px 5% 60px;}
+  .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;}
+  @media (max-width:900px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:#fff;border-radius:10px;padding:26px;
+    box-shadow:0 4px 18px rgba(12,92,92,0.08);
+  }
+  .card h2{margin-top:0;font-size:17px;color:var(--teal-dark);}
+  label{display:block;font-size:12.5px;font-weight:600;margin:14px 0 5px;color:var(--muted);}
+  input[type=number], input[type=range]{
+    width:100%;padding:9px 10px;border:1px solid #DCEAE8;border-radius:6px;font-size:14px;
+  }
+  input[type=range]{padding:0;}
+  .row{display:flex;gap:14px;}
+  .row > div{flex:1;}
+  button{
+    margin-top:20px;width:100%;padding:13px;border:none;border-radius:7px;
+    background:var(--orange);color:#fff;font-weight:bold;font-size:15px;cursor:pointer;
+    transition:.15s;
+  }
+  button:hover{background:#d4631f;}
+
+  .score-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 0;}
+  .gauge{position:relative;width:200px;height:200px;}
+  .gauge svg{transform:rotate(-90deg);}
+  .gauge .num{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .gauge .num .score{font-size:42px;font-weight:bold;color:var(--teal-dark);}
+  .gauge .num .band{font-size:13px;font-weight:bold;letter-spacing:1px;margin-top:2px;}
+
+  .driver{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 0;border-bottom:1px solid #EFF5F4;font-size:13.5px;
+  }
+  .driver:last-child{border-bottom:none;}
+  .bar-bg{background:#EAF4F2;border-radius:6px;height:8px;flex:1;margin:0 12px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px;background:var(--orange);}
+
+  .nudge{
+    background:var(--light-teal);border-radius:8px;padding:14px 16px;margin-top:10px;
+    font-size:13.5px;display:flex;gap:10px;align-items:flex-start;
+  }
+  .nudge .dot{
+    min-width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:5px;
+  }
+  .pill{
+    display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold;
+  }
+  footer{
+    background:var(--teal-dark);color:#BFE0DC;text-align:center;padding:16px;font-size:12px;
+  }
+  .placeholder-state{color:var(--muted);font-size:13.5px;text-align:center;padding:40px 10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">FHS</div>
+    <div>
+      <h1>Financial Health Score</h1>
+      <p>Horizon Innovators &mdash; Krish &nbsp;|&nbsp; IDBI Innovate 2026</p>
+    </div>
+  </div>
+  <div class="tag">PROTOTYPE&nbsp;DEMO</div>
+</header>
+
+<div class="container">
+
+  <div class="grid">
+    <!-- LEFT: Input form -->
+    <div class="card">
+      <h2>Customer Financial Inputs</h2>
+      <div class="row">
+        <div>
+          <label>Monthly Income (&#8377;)</label>
+          <input type="number" id="income" value="60000">
+        </div>
+        <div>
+          <label>Monthly EMI / Debt Obligations (&#8377;)</label>
+          <input type="number" id="debt" value="14000">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Monthly Savings (&#8377;)</label>
+          <input type="number" id="savings" value="9000">
+        </div>
+        <div>
+          <label>Avg Monthly Spend (&#8377;)</label>
+          <input type="number" id="spend" value="37000">
+        </div>
+      </div>
+      <label>Repayment Regularity (on-time payments, last 12 months): <span id="repayLabel">11</span>/12</label>
+      <input type="range" id="repay" min="0" max="12" value="11">
+
+      <label>Investment / Asset Diversification (0&ndash;10): <span id="diviLabel">6</span></label>
+      <input type="range" id="divi" min="0" max="10" value="6">
+
+      <label>Bureau / Credit History Available?</label>
+      <select id="bureau" style="width:100%;padding:9px;border:1px solid #DCEAE8;border-radius:6px;font-size:14px;">
+        <option value="yes">Yes &mdash; existing credit history</option>
+        <option value="no">No &mdash; thin-file / new-to-credit (uses alt-data)</option>
+      </select>
+
+      <button onclick="computeScore()">Calculate Financial Health Score</button>
+    </div>
+
+    <!-- RIGHT: Score output -->
+    <div class="card" id="resultCard">
+      <h2>Score &amp; Explainability</h2>
+      <div id="resultArea">
+        <div class="placeholder-state">Enter customer details and click <strong>Calculate</strong> to generate the Financial Health Score, driver breakdown, and personalised nudges.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <h2>About this Prototype</h2>
+    <p style="font-size:13.5px;line-height:1.6;color:var(--muted);">
+      This is a client-side demo of the <strong>Financial Health Score (FHS)</strong> engine proposed for IDBI Bank.
+      In production, these inputs would be pulled automatically from core banking transactions, CIBIL/bureau data,
+      and UPI/utility records (for thin-file customers) &mdash; then scored by an XGBoost/LightGBM ensemble with
+      SHAP-based explainability, as described in the submitted deck. This page simulates that scoring logic
+      entirely in the browser for demonstration purposes.
+    </p>
+  </div>
+
+</div>
+
+<footer>Built for IDBI Innovate 2026 &middot; Problem Statement 3: Financial Health Score &middot; Team Horizon Innovators</footer>
+
+<script>
+function computeScore(){
+  const income = parseFloat(document.getElementById('income').value) || 0;
+  const debt = parseFloat(document.getElementById('debt').value) || 0;
+  const savings = parseFloat(document.getElementById('savings').value) || 0;
+  const spend = parseFloat(document.getElementById('spend').value) || 0;
+  const repay = parseFloat(document.getElementById('repay').value);
+  const divi = parseFloat(document.getElementById('divi').value);
+  const bureau = document.getElementById('bureau').value;
+
+  document.getElementById('repayLabel').textContent = repay;
+  document.getElementById('diviLabel').textContent = divi;
+
+  if(income <= 0){ alert('Please enter a valid monthly income.'); return; }
+
+  // ---- simplified explainable scoring logic (demo only) ----
+  const savingsRatio = Math.max(0, Math.min(1, savings / income));
+  const dti = Math.max(0, Math.min(1, debt / income));
+  const spendRatio = Math.max(0, Math.min(1, spend / income));
+  const repayScore = repay / 12;
+  const diviScore = divi / 10;
+
+  // weighted sub-scores (0-1 each)
+  const sSavings = savingsRatio * 1.6; // reward saving
+  const sRepay = repayScore;
+  const sSpend = 1 - spendRatio; // lower spend ratio is better
+  const sDti = 1 - dti; // lower debt ratio is better
+  const sDivi = diviScore;
+
+  const weights = { savings:0.28, repay:0.27, dti:0.20, spend:0.15, divi:0.10 };
+  let composite =
+      Math.min(1, sSavings) * weights.savings +
+      Math.min(1, sRepay)   * weights.repay +
+      Math.min(1, sDti)     * weights.dti +
+      Math.min(1, sSpend)   * weights.spend +
+      Math.min(1, sDivi)    * weights.divi;
+
+  let altDataPenalty = 0;
+  if(bureau === 'no'){
+    // thin-file: alt-data scoring caps confidence slightly, modeled as small adjustment
+    altDataPenalty = 0.03;
+    composite = Math.max(0, composite - altDataPenalty);
+  }
+
+  const score = Math.round(300 + composite * 550); // scale to 300-850
+  let band, bandColor;
+  if(score >= 760){ band='EXCELLENT'; bandColor='#1E8C4B'; }
+  else if(score >= 660){ band='GOOD'; bandColor='#1E8C4B'; }
+  else if(score >= 550){ band='FAIR'; bandColor='#E8722C'; }
+  else { band='NEEDS ATTENTION'; bandColor='#C82C2C'; }
+
+  // driver list with raw contribution for display
+  const drivers = [
+    { label:'Savings Ratio', value:Math.min(1,sSavings), weight:weights.savings, raw:(savingsRatio*100).toFixed(0)+'% of income saved' },
+    { label:'Repayment Regularity', value:Math.min(1,sRepay), weight:weights.repay, raw:repay+'/12 on-time payments' },
+    { label:'Debt-to-Income', value:Math.min(1,sDti), weight:weights.dti, raw:(dti*100).toFixed(0)+'% of income as debt' },
+    { label:'Spend Control', value:Math.min(1,sSpend), weight:weights.spend, raw:(spendRatio*100).toFixed(0)+'% of income spent' },
+    { label:'Diversification', value:Math.min(1,sDivi), weight:weights.divi, raw:divi+'/10 score' },
+  ].sort((a,b)=> (b.value*b.weight) - (a.value*a.weight));
+
+  // build nudges based on weakest drivers
+  const weakest = [...drivers].sort((a,b)=>a.value-b.value).slice(0,2);
+  const nudgeText = {
+    'Savings Ratio': 'Set up an auto-sweep to push at least 15% of income into a recurring deposit each month.',
+    'Repayment Regularity': 'Enable auto-debit for EMIs to avoid missed payments and rebuild repayment history.',
+    'Debt-to-Income': 'Consider consolidating high-interest debt or avoid taking on new EMIs for the next 2 quarters.',
+    'Spend Control': 'Review discretionary spend categories &mdash; aim to bring monthly spend below 55% of income.',
+    'Diversification': 'Diversify surplus savings into a mix of FDs, mutual funds, or recurring deposits.'
+  };
+
+  let driversHtml = drivers.map(d => `
+    <div class="driver">
+      <span style="min-width:140px;">${d.label}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(d.value*100)}%;"></div></div>
+      <span style="min-width:90px;text-align:right;color:var(--muted);font-size:12px;">${d.raw}</span>
+    </div>
+  `).join('');
+
+  let nudgesHtml = weakest.map(d => `
+    <div class="nudge"><div class="dot"></div><div>${nudgeText[d.label]}</div></div>
+  `).join('');
+
+  let altNote = bureau === 'no'
+    ? `<div class="nudge" style="background:#FFF4EA;"><div class="dot" style="background:#E8722C;"></div><div><strong>Alternative-data scoring active:</strong> this score is computed without bureau history, using UPI/utility/rent-style signals for financial inclusion.</div></div>`
+    : '';
+
+  const circumference = 2 * Math.PI * 80;
+  const pct = composite;
+  const dashOffset = circumference * (1 - pct);
+
+  document.getElementById('resultArea').innerHTML = `
+    <div class="score-wrap">
+      <div class="gauge">
+        <svg width="200" height="200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#EAF4F2" stroke-width="14"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="${bandColor}" stroke-width="14"
+            stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-linecap="round"/>
+        </svg>
+        <div class="num">
+          <div class="score">${score}</div>
+          <div class="band" style="color:${bandColor};">${band}</div>
+        </div>
+      </div>
+      <div style="margin-top:6px;font-size:12px;color:var(--muted);">Score range: 300&ndash;850</div>
+    </div>
+    <h3 style="font-size:14.5px;color:var(--teal-dark);margin:22px 0 6px;">Top Contributing Factors</h3>
+    ${driversHtml}
+    <h3 style="font-size:14.5px;color:var(--teal-dark);margin:22px 0 6px;">Personalised Nudges</h3>
+    ${nudgesHtml}
+    ${altNote}
+  `;
+}
+</script>
+</body>
+</html>
